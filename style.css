@@ -1,0 +1,271 @@
+/* ============================================================
+   CLIO WEBSITES — PRESET C: BRUTALIST SIGNAL
+   Custom CSS (Tailwind Play CDN handles utility classes)
+   ============================================================ */
+
+/* === NOISE OVERLAY === */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* === NAVBAR === */
+#navbar {
+  color: #F5F3EE;
+}
+#navbar.scrolled {
+  background: rgba(245, 243, 238, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(17, 17, 17, 0.09);
+  color: #111111;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.07);
+}
+#navbar.scrolled .nav-logo,
+#navbar.scrolled .nav-link {
+  color: #111111;
+}
+#navbar.scrolled #hamburger {
+  color: #111111;
+}
+
+/* === CTA BUTTONS — Magnetic feel === */
+.cta-btn {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.cta-btn:hover {
+  transform: scale(1.03);
+}
+.btn-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: inherit;
+}
+.cta-btn:hover .btn-overlay {
+  transform: translateX(0);
+}
+
+/* === NAV & FOOTER LINKS === */
+.nav-link,
+.footer-link {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              color 0.2s ease;
+}
+.nav-link:hover,
+.footer-link:hover {
+  transform: translateY(-1px);
+}
+
+/* === MOBILE MENU === */
+#mobile-menu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.mobile-link {
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.mobile-link:hover {
+  color: #E63B2E;
+  transform: translateY(-2px);
+}
+
+/* === HERO SCROLL INDICATOR === */
+.scroll-progress {
+  height: 35%;
+  animation: scrollPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes scrollPulse {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(350%); opacity: 0; }
+}
+
+/* === MARQUEE === */
+.marquee-track {
+  animation: marqueeScroll 28s linear infinite;
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* === FEATURE CARDS === */
+.feature-card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.09);
+}
+
+/* === PULSING DOT === */
+.pulse-dot {
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.45; transform: scale(1.6); }
+}
+
+/* === PULSE MONITOR WAVEFORM === */
+#pulse-wave-1 {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: waveScroll 3s linear infinite;
+}
+@keyframes waveScroll {
+  from { stroke-dashoffset: 900; }
+  to   { stroke-dashoffset: -900; }
+}
+
+/* === PROGRESS PIPELINE NODES === */
+.pipeline-node-active {
+  fill: #E63B2E !important;
+  transition: fill 0.35s ease;
+}
+.pipeline-label-active {
+  opacity: 1 !important;
+  transition: opacity 0.35s ease;
+}
+.pipeline-fill-active {
+  opacity: 1 !important;
+  transition: opacity 0.35s ease;
+}
+
+/* === SCHEDULER DAYS === */
+.sched-day {
+  cursor: default;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  user-select: none;
+}
+.sched-day.active {
+  background-color: #E63B2E !important;
+  color: #F5F3EE !important;
+}
+#sched-save.confirmed {
+  background-color: #E63B2E;
+  color: #F5F3EE;
+  border-color: #E63B2E;
+}
+
+/* === PHILOSOPHY === */
+.phil-line {
+  opacity: 1;
+}
+.phil-line .word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* === PROTOCOL CARDS — base states === */
+.protocol-card {
+  will-change: transform, filter, opacity;
+  transform-origin: top center;
+}
+
+/* === LASER BEAM (Protocol Card 2) === */
+.laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #E63B2E 30%, #E63B2E 70%, transparent 100%);
+  box-shadow: 0 0 18px #E63B2E, 0 0 40px rgba(230, 59, 46, 0.25);
+  top: 0;
+  animation: laserScan 5s ease-in-out infinite;
+}
+@keyframes laserScan {
+  0%   { top: -2%;  opacity: 0; }
+  4%   { opacity: 1; }
+  96%  { opacity: 1; }
+  100% { top: 102%; opacity: 0; }
+}
+
+/* === EKG PATH (Protocol Card 3) === */
+#ekg-path {
+  stroke-dasharray: 4000;
+  stroke-dashoffset: 4000;
+  animation: ekgDraw 5s linear infinite;
+}
+@keyframes ekgDraw {
+  from { stroke-dashoffset: 4000; }
+  to   { stroke-dashoffset: -4000; }
+}
+
+/* === PRICING CARDS === */
+.pricing-card {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.pricing-card:hover {
+  transform: translateY(-6px);
+}
+.pricing-featured:hover {
+  transform: scale(1.04) translateY(-4px);
+}
+
+/* === ANIMATED ELEMENTS — Visible defaults
+     GSAP animates FROM hidden state using .from()
+     so CSS defaults must be fully visible         === */
+[data-hero-animate] {
+  opacity: 1;
+  transform: none;
+}
+.feature-card  { opacity: 1; }
+.phil-line     { opacity: 1; }
+.pricing-card  { opacity: 1; }
+
+/* === RESPONSIVE — Mobile specific === */
+@media (max-width: 767px) {
+  /* Feature cards stack vertically (handled by Tailwind grid-cols-1) */
+
+  /* Pipeline card: shrink SVG height */
+  #pipeline-svg {
+    max-height: 110px;
+  }
+
+  /* Disable protocol sticky stack — shown via mobile stack */
+  #protocol-stack {
+    display: none !important;
+  }
+
+  /* Philosophy: smaller drama text */
+  #phil-line-2 {
+    font-size: clamp(2rem, 9vw, 3.5rem) !important;
+  }
+
+  /* Hero: full-width CTA */
+  #hero .cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Pricing: remove featured card scale */
+  .pricing-featured {
+    transform: none !important;
+  }
+}
+
+/* === SMOOTH SCROLL === */
+html {
+  scroll-behavior: smooth;
+}
+
+/* === SELECTION COLOR === */
+::selection {
+  background: #E63B2E;
+  color: #F5F3EE;
+}

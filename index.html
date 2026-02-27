@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clio Websites — Top Rated Canadian Web Design Agency</title>
+  <meta name="description" content="Canada's most precise web design studio. Sites engineered to convert, built to perform.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper:    '#E8E4DD',
+            signal:   '#E63B2E',
+            offwhite: '#F5F3EE',
+            ink:      '#111111',
+          },
+          fontFamily: {
+            sans:  ['"Space Grotesk"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            serif: ['"DM Serif Display"', 'Georgia', '"Times New Roman"', 'serif'],
+            mono:  ['"Space Mono"', '"SF Mono"', '"Cascadia Code"', 'Consolas', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-offwhite text-ink font-sans overflow-x-hidden">
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ===================== A. NAVBAR ===================== -->
+  <nav id="navbar" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-6 px-5 py-3 rounded-full transition-all duration-500">
+    <a href="#" class="nav-logo font-sans font-bold text-sm tracking-tighter whitespace-nowrap">CLIO</a>
+
+    <div class="hidden md:flex items-center gap-5">
+      <a href="#features"   class="nav-link font-sans text-sm font-medium tracking-wide">Work</a>
+      <a href="#philosophy" class="nav-link font-sans text-sm font-medium tracking-wide">Approach</a>
+      <a href="#protocol"   class="nav-link font-sans text-sm font-medium tracking-wide">Process</a>
+      <a href="#pricing"    class="nav-link font-sans text-sm font-medium tracking-wide">Pricing</a>
+    </div>
+
+    <a href="#pricing" class="hidden md:inline-flex cta-btn items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold tracking-tight bg-signal text-white overflow-hidden relative">
+      <span class="relative z-10">Book a Consultation</span>
+      <svg class="relative z-10" width="13" height="13" viewBox="0 0 13 13" fill="none">
+        <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="btn-overlay"></span>
+    </a>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden ml-2 p-1.5 -mr-1" aria-label="Toggle navigation menu">
+      <svg id="hamburger-icon" width="22" height="16" viewBox="0 0 22 16" fill="none">
+        <rect width="22" height="2" rx="1" fill="currentColor"/>
+        <rect y="7" width="22" height="2" rx="1" fill="currentColor"/>
+        <rect y="14" width="22" height="2" rx="1" fill="currentColor"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-ink/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    <button id="mobile-close" class="absolute top-6 right-6 p-2" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M2 2l16 16M18 2L2 18" stroke="#F5F3EE" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav class="flex flex-col items-center gap-7">
+      <a href="#features"   class="mobile-link font-sans font-semibold text-3xl text-offwhite">Work</a>
+      <a href="#philosophy" class="mobile-link font-sans font-semibold text-3xl text-offwhite">Approach</a>
+      <a href="#protocol"   class="mobile-link font-sans font-semibold text-3xl text-offwhite">Process</a>
+      <a href="#pricing"    class="mobile-link font-sans font-semibold text-3xl text-offwhite">Pricing</a>
+      <a href="#pricing" class="mt-2 cta-btn inline-flex px-8 py-4 bg-signal text-white rounded-full font-bold text-lg overflow-hidden relative">
+        <span class="relative z-10">Book a Consultation</span>
+        <span class="btn-overlay"></span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ===================== B. HERO ===================== -->
+  <section id="hero" class="relative h-dvh flex items-end overflow-hidden">
+
+    <img
+      src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80&auto=format&fit=crop"
+      alt="Brutalist concrete architecture at dusk"
+      class="absolute inset-0 w-full h-full object-cover"
+      fetchpriority="high"
+      onerror="this.onerror=null; this.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#E8E4DD,#111111);opacity:0.3'; this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';"
+    >
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/5"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 px-8 md:px-16 lg:px-24 pb-16 md:pb-24 max-w-6xl">
+      <div data-hero-animate class="mb-5">
+        <span class="font-mono text-xs tracking-[0.35em] text-signal uppercase">Est. Canada · Web Design</span>
+      </div>
+      <h1 class="mb-6 leading-none">
+        <span data-hero-animate class="block font-sans font-bold text-5xl md:text-8xl lg:text-9xl text-offwhite tracking-tighter leading-none">
+          Define the
+        </span>
+        <span data-hero-animate class="block font-serif italic text-[4.5rem] md:text-[9rem] lg:text-[12rem] text-paper leading-none -mt-1 md:-mt-3">
+          Standard.
+        </span>
+      </h1>
+      <p data-hero-animate class="font-sans text-base md:text-lg text-paper/65 max-w-sm md:max-w-md mb-8 leading-relaxed">
+        Canada's most precise web design studio. Sites engineered to convert, built to perform.
+      </p>
+      <a data-hero-animate href="#pricing" class="cta-btn inline-flex items-center gap-3 px-7 py-4 rounded-full font-sans font-bold text-sm tracking-wide bg-signal text-white overflow-hidden relative">
+        <span class="relative z-10">Book a Consultation</span>
+        <svg class="relative z-10" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M1 8h14M8 1l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="btn-overlay"></span>
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 right-8 md:right-16 flex flex-col items-center gap-3" aria-hidden="true">
+      <div class="scroll-line w-px h-16 bg-paper/20 relative overflow-hidden">
+        <div class="scroll-progress absolute top-0 left-0 w-full bg-signal"></div>
+      </div>
+      <span class="font-mono text-[10px] text-paper/40 tracking-[0.25em] uppercase" style="writing-mode:vertical-rl">Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="bg-signal py-3.5 overflow-hidden" aria-hidden="true">
+    <div class="marquee-track flex whitespace-nowrap">
+      <span class="font-mono text-xs text-white tracking-widest uppercase px-6">
+        Web Design &nbsp;·&nbsp; Development &nbsp;·&nbsp; Performance Optimization &nbsp;·&nbsp; SEO &nbsp;·&nbsp; Brand Systems &nbsp;·&nbsp; UX Strategy &nbsp;·&nbsp; Web Design &nbsp;·&nbsp; Development &nbsp;·&nbsp; Performance Optimization &nbsp;·&nbsp; SEO &nbsp;·&nbsp; Brand Systems &nbsp;·&nbsp; UX Strategy &nbsp;·&nbsp;
+      </span>
+      <span class="font-mono text-xs text-white tracking-widest uppercase px-6" aria-hidden="true">
+        Web Design &nbsp;·&nbsp; Development &nbsp;·&nbsp; Performance Optimization &nbsp;·&nbsp; SEO &nbsp;·&nbsp; Brand Systems &nbsp;·&nbsp; UX Strategy &nbsp;·&nbsp; Web Design &nbsp;·&nbsp; Development &nbsp;·&nbsp; Performance Optimization &nbsp;·&nbsp; SEO &nbsp;·&nbsp; Brand Systems &nbsp;·&nbsp; UX Strategy &nbsp;·&nbsp;
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== C. FEATURES ===================== -->
+  <section id="features" class="py-24 md:py-36 px-6 md:px-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="mb-14">
+        <span class="font-mono text-xs tracking-[0.3em] text-signal uppercase">The System</span>
+        <h2 class="font-sans font-bold text-4xl md:text-6xl text-ink mt-3 tracking-tight leading-none">How we deliver.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- CARD 1: Progress Pipeline — Rapid Site Delivery -->
+        <div id="card-pipeline" class="feature-card rounded-[2rem] border border-ink/10 bg-paper p-7 md:p-8 flex flex-col shadow-sm overflow-hidden min-h-[400px]">
+          <div class="mb-5">
+            <span class="font-mono text-[10px] text-signal tracking-widest uppercase">01 / Pipeline</span>
+            <h3 class="font-sans font-bold text-2xl text-ink mt-2 leading-tight">Rapid Site Delivery</h3>
+            <p class="font-sans text-sm text-ink/55 mt-2 leading-relaxed">Every milestone mapped from brief to launch. No guesswork, no delays, no surprises.</p>
+          </div>
+
+          <!-- Pipeline SVG -->
+          <div class="flex-1 flex flex-col justify-center py-4">
+            <svg id="pipeline-svg" viewBox="0 0 300 100" class="w-full" aria-hidden="true">
+              <!-- Base connector lines -->
+              <line x1="30" y1="44" x2="90" y2="44"  stroke="#D0CBC2" stroke-width="2"/>
+              <line x1="90" y1="44" x2="150" y2="44" stroke="#D0CBC2" stroke-width="2"/>
+              <line x1="150" y1="44" x2="210" y2="44" stroke="#D0CBC2" stroke-width="2"/>
+              <line x1="210" y1="44" x2="270" y2="44" stroke="#D0CBC2" stroke-width="2"/>
+              <!-- Active fill lines -->
+              <line id="pfl-0" x1="30" y1="44" x2="90" y2="44"  stroke="#E63B2E" stroke-width="2" opacity="0"/>
+              <line id="pfl-1" x1="90" y1="44" x2="150" y2="44" stroke="#E63B2E" stroke-width="2" opacity="0"/>
+              <line id="pfl-2" x1="150" y1="44" x2="210" y2="44" stroke="#E63B2E" stroke-width="2" opacity="0"/>
+              <line id="pfl-3" x1="210" y1="44" x2="270" y2="44" stroke="#E63B2E" stroke-width="2" opacity="0"/>
+              <!-- Nodes -->
+              <circle id="pn-0" cx="30"  cy="44" r="11" fill="#E8E4DD" stroke="#111111" stroke-width="1.5"/>
+              <circle id="pn-1" cx="90"  cy="44" r="11" fill="#E8E4DD" stroke="#111111" stroke-width="1.5"/>
+              <circle id="pn-2" cx="150" cy="44" r="11" fill="#E8E4DD" stroke="#111111" stroke-width="1.5"/>
+              <circle id="pn-3" cx="210" cy="44" r="11" fill="#E8E4DD" stroke="#111111" stroke-width="1.5"/>
+              <circle id="pn-4" cx="270" cy="44" r="11" fill="#E8E4DD" stroke="#111111" stroke-width="1.5"/>
+              <!-- Labels -->
+              <text id="pl-0" x="30"  y="68" text-anchor="middle" font-family="Space Mono, monospace" font-size="7.5" fill="#111111" opacity="0">Brief</text>
+              <text id="pl-1" x="90"  y="68" text-anchor="middle" font-family="Space Mono, monospace" font-size="7.5" fill="#111111" opacity="0">Design</text>
+              <text id="pl-2" x="150" y="68" text-anchor="middle" font-family="Space Mono, monospace" font-size="7.5" fill="#111111" opacity="0">Build</text>
+              <text id="pl-3" x="210" y="68" text-anchor="middle" font-family="Space Mono, monospace" font-size="7.5" fill="#111111" opacity="0">QA</text>
+              <text id="pl-4" x="270" y="68" text-anchor="middle" font-family="Space Mono, monospace" font-size="7.5" fill="#111111" opacity="0">Launch</text>
+            </svg>
+          </div>
+
+          <div class="mt-auto">
+            <span class="font-mono text-[10px] text-ink/35 tracking-widest">AVG DELIVERY · 3–6 WEEKS</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: Pulse Monitor — Live Performance Analytics -->
+        <div id="card-pulse" class="feature-card rounded-[2rem] border border-ink/10 bg-paper p-7 md:p-8 flex flex-col shadow-sm overflow-hidden min-h-[400px]">
+          <div class="mb-4">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-mono text-[10px] text-signal tracking-widest uppercase">02 / Monitor</span>
+              <span class="flex items-center gap-1.5 font-mono text-[10px] text-signal">
+                <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-signal inline-block"></span>LIVE
+              </span>
+            </div>
+            <h3 class="font-sans font-bold text-2xl text-ink mt-1 leading-tight">Live Performance Analytics</h3>
+            <p class="font-sans text-sm text-ink/55 mt-2 leading-relaxed">Every site we build ships with integrated monitoring for speed, uptime, and conversions.</p>
+          </div>
+
+          <!-- Waveform -->
+          <div class="flex-1 flex items-center py-2">
+            <svg id="pulse-svg" viewBox="0 0 300 70" class="w-full" preserveAspectRatio="none" aria-hidden="true">
+              <path id="pulse-wave-1"
+                d="M0,35 C18,35 22,8 46,35 C70,62 74,35 98,35 C122,35 126,4 150,35 C174,66 178,35 202,35 C226,35 230,10 254,35 C278,60 282,35 300,35"
+                stroke="#E63B2E" stroke-width="2" fill="none" opacity="0.9"/>
+              <path id="pulse-wave-2"
+                d="M0,35 C14,35 18,18 42,35 C66,52 70,35 94,35 C118,35 122,12 146,35 C170,58 174,35 198,35 C222,35 226,20 250,35 C274,50 278,35 300,35"
+                stroke="#111111" stroke-width="1" fill="none" opacity="0.15"/>
+            </svg>
+          </div>
+
+          <!-- Metric readouts -->
+          <div class="grid grid-cols-3 gap-2 mt-3 pt-4 border-t border-ink/8">
+            <div class="text-center">
+              <div id="metric-speed"  class="font-mono font-bold text-base md:text-lg text-ink tabular-nums">0.8s</div>
+              <div class="font-mono text-[9px] text-ink/40 tracking-widest mt-0.5">LOAD TIME</div>
+            </div>
+            <div class="text-center">
+              <div id="metric-uptime" class="font-mono font-bold text-base md:text-lg text-signal tabular-nums">99.97%</div>
+              <div class="font-mono text-[9px] text-ink/40 tracking-widest mt-0.5">UPTIME</div>
+            </div>
+            <div class="text-center">
+              <div id="metric-conv"   class="font-mono font-bold text-base md:text-lg text-ink tabular-nums">4.2%</div>
+              <div class="font-mono text-[9px] text-ink/40 tracking-widest mt-0.5">CONV. RATE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Cursor Protocol Scheduler — Effortless Booking -->
+        <div id="card-scheduler" class="feature-card rounded-[2rem] border border-ink/10 bg-paper p-7 md:p-8 flex flex-col shadow-sm overflow-hidden min-h-[400px] relative">
+          <div class="mb-5">
+            <span class="font-mono text-[10px] text-signal tracking-widest uppercase">03 / Schedule</span>
+            <h3 class="font-sans font-bold text-2xl text-ink mt-2 leading-tight">Effortless Booking</h3>
+            <p class="font-sans text-sm text-ink/55 mt-2 leading-relaxed">One system, zero back-and-forth. Pick a date, confirm scope, and we start building.</p>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-center">
+            <!-- Day headers -->
+            <div class="grid grid-cols-7 gap-1 mb-1.5">
+              <div class="font-mono text-[9px] text-ink/35 text-center">S</div>
+              <div class="font-mono text-[9px] text-ink/35 text-center">M</div>
+              <div class="font-mono text-[9px] text-ink/35 text-center">T</div>
+              <div class="font-mono text-[9px] text-ink/35 text-center">W</div>
+              <div class="font-mono text-[9px] text-ink/35 text-center">T</div>
+              <div class="font-mono text-[9px] text-ink/35 text-center">F</div>
+              <div class="font-mono text-[9px] text-ink/35 text-center">S</div>
+            </div>
+            <!-- Day grid (2 rows) -->
+            <div id="sched-grid" class="grid grid-cols-7 gap-1">
+              <div class="sched-day off rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink/25 bg-ink/4">—</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="1">3</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="2">4</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="3">5</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="4">6</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="5">7</div>
+              <div class="sched-day off rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink/25 bg-ink/4">—</div>
+              <div class="sched-day off rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink/25 bg-ink/4">—</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="8">10</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="9">11</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="10">12</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="11">13</div>
+              <div class="sched-day rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink" data-idx="12">14</div>
+              <div class="sched-day off rounded-lg h-9 flex items-center justify-center font-mono text-xs text-ink/25 bg-ink/4">—</div>
+            </div>
+
+            <!-- Save button -->
+            <div class="mt-4">
+              <div id="sched-save" class="w-full py-2.5 rounded-xl border border-ink/15 text-center font-mono text-xs text-ink/50 transition-all duration-300 select-none">
+                CONFIRM BOOKING
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated cursor (absolutely positioned within card) -->
+          <div id="sched-cursor" class="absolute pointer-events-none z-10 opacity-0 top-0 left-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M2 2L8 16L10.5 10.5L16 8L2 2Z" fill="#E63B2E" stroke="#111" stroke-width="0.8"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== D. PHILOSOPHY ===================== -->
+  <section id="philosophy" class="relative py-36 md:py-52 px-6 md:px-16 overflow-hidden bg-ink">
+    <!-- Parallax texture -->
+    <div class="absolute inset-0 overflow-hidden">
+      <img
+        id="parallax-img"
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75&auto=format&fit=crop"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-[0.08]"
+        loading="lazy"
+        onerror="this.onerror=null; this.style.cssText='display:none'; this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';"
+      >
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto">
+      <p id="phil-line-1" class="phil-line font-sans text-base md:text-xl text-paper/45 leading-relaxed max-w-2xl mb-8 md:mb-12">
+        Most agencies focus on: templates, trend-chasing, and billable revisions.
+      </p>
+      <p id="phil-line-2" class="phil-line font-serif italic text-4xl md:text-6xl lg:text-7xl text-paper leading-tight">
+        We build <em class="not-italic text-signal font-serif">systems</em> that perform.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== E. PROTOCOL ===================== -->
+  <section id="protocol" class="bg-offwhite overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-16 pt-16 pb-8">
+      <span class="font-mono text-xs tracking-[0.3em] text-signal uppercase">The Process</span>
+      <h2 class="font-sans font-bold text-4xl md:text-6xl text-ink mt-3 tracking-tight leading-none">Three steps.<br>One standard.</h2>
+    </div>
+
+    <!-- Desktop: Sticky stacking cards -->
+    <div id="protocol-stack" class="hidden md:block">
+
+      <!-- Card 1: Discovery & Strategy -->
+      <div class="protocol-card sticky top-0 min-h-screen flex items-center justify-center bg-paper overflow-hidden" data-card="1" style="z-index:1">
+        <!-- Rotating concentric geometry -->
+        <svg id="geo-1" class="absolute opacity-[0.04] pointer-events-none" width="700" height="700" viewBox="0 0 700 700" aria-hidden="true">
+          <g id="geo-1-group" transform-origin="350 350">
+            <circle cx="350" cy="350" r="300" fill="none" stroke="#111111" stroke-width="1"/>
+            <circle cx="350" cy="350" r="220" fill="none" stroke="#111111" stroke-width="1"/>
+            <circle cx="350" cy="350" r="140" fill="none" stroke="#111111" stroke-width="1"/>
+            <circle cx="350" cy="350" r="60"  fill="none" stroke="#111111" stroke-width="1"/>
+            <line x1="350" y1="50"  x2="350" y2="650" stroke="#111111" stroke-width="0.5"/>
+            <line x1="50"  y1="350" x2="650" y2="350" stroke="#111111" stroke-width="0.5"/>
+            <line x1="138" y1="138" x2="562" y2="562" stroke="#111111" stroke-width="0.5"/>
+            <line x1="562" y1="138" x2="138" y2="562" stroke="#111111" stroke-width="0.5"/>
+          </g>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-5xl mx-auto w-full px-8 md:px-16">
+          <div class="flex flex-col justify-center">
+            <span class="font-mono text-xs text-signal tracking-[0.3em] uppercase mb-5">01</span>
+            <h3 class="font-sans font-bold text-5xl text-ink leading-tight mb-6">Discovery &amp; Strategy</h3>
+            <p class="font-sans text-base text-ink/60 leading-relaxed max-w-md">We map your digital objectives, audience, and competitive landscape before a single line of code is written. No guesswork — every decision is data-backed.</p>
+          </div>
+          <div class="flex items-center justify-center lg:justify-end">
+            <div class="border border-ink/10 rounded-2xl p-6 w-full max-w-xs bg-offwhite">
+              <div class="font-mono text-[10px] text-signal tracking-widest mb-4 uppercase">Discovery Protocol</div>
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2.5 font-mono text-xs text-ink"><span class="text-signal font-bold">✓</span> Brand audit complete</div>
+                <div class="flex items-center gap-2.5 font-mono text-xs text-ink"><span class="text-signal font-bold">✓</span> Audience segments mapped</div>
+                <div class="flex items-center gap-2.5 font-mono text-xs text-ink"><span class="text-signal font-bold">✓</span> Competitor analysis done</div>
+                <div class="flex items-center gap-2.5 font-mono text-xs text-ink/35"><span class="text-ink/25">○</span> Brief signed off</div>
+                <div class="flex items-center gap-2.5 font-mono text-xs text-ink/35"><span class="text-ink/25">○</span> Scope locked</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Design & Engineering -->
+      <div class="protocol-card sticky top-0 min-h-screen flex items-center justify-center bg-ink overflow-hidden" data-card="2" style="z-index:2">
+        <!-- Scanning laser grid -->
+        <div class="absolute inset-0 overflow-hidden opacity-[0.12]" aria-hidden="true">
+          <svg width="100%" height="100%" class="absolute inset-0">
+            <defs>
+              <pattern id="dot-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+                <circle cx="22" cy="22" r="1.2" fill="#E8E4DD"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dot-grid)"/>
+          </svg>
+          <div id="laser-beam" class="laser-beam"></div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-5xl mx-auto w-full px-8 md:px-16">
+          <div class="flex flex-col justify-center">
+            <span class="font-mono text-xs text-paper/35 tracking-[0.3em] uppercase mb-5">02</span>
+            <h3 class="font-sans font-bold text-5xl text-paper leading-tight mb-6">Design &amp; Engineering</h3>
+            <p class="font-sans text-base text-paper/55 leading-relaxed max-w-md">Precision-crafted interfaces built to Canadian standards of performance, accessibility, and meticulous craft. Pixel-perfect from wireframe to production.</p>
+          </div>
+          <div class="flex items-center justify-center lg:justify-end">
+            <div class="border border-paper/10 rounded-2xl p-6 w-full max-w-xs">
+              <div class="font-mono text-[10px] text-signal tracking-widest mb-4 uppercase">Build Specs</div>
+              <div class="space-y-2.5">
+                <div class="flex justify-between font-mono text-xs">
+                  <span class="text-paper/55">Lighthouse Score</span><span class="text-signal">98+</span>
+                </div>
+                <div class="flex justify-between font-mono text-xs">
+                  <span class="text-paper/55">WCAG Standard</span><span class="text-signal">AA</span>
+                </div>
+                <div class="flex justify-between font-mono text-xs">
+                  <span class="text-paper/55">Core Web Vitals</span><span class="text-signal">Pass</span>
+                </div>
+                <div class="flex justify-between font-mono text-xs">
+                  <span class="text-paper/55">Mobile Optimized</span><span class="text-signal">Yes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Launch & Optimise -->
+      <div class="protocol-card sticky top-0 min-h-screen flex items-center justify-center bg-paper overflow-hidden" data-card="3" style="z-index:3">
+        <!-- EKG waveform background -->
+        <svg id="ekg-svg" class="absolute w-full opacity-[0.05] pointer-events-none" height="200" viewBox="0 0 1400 200" preserveAspectRatio="none" aria-hidden="true">
+          <path id="ekg-path"
+            d="M0,100 L150,100 L190,100 L215,15 L240,185 L265,100 L290,100 L440,100 L480,100 L505,15 L530,185 L555,100 L580,100 L730,100 L770,100 L795,15 L820,185 L845,100 L870,100 L1020,100 L1060,100 L1085,15 L1110,185 L1135,100 L1160,100 L1400,100"
+            stroke="#111111" stroke-width="2.5" fill="none"/>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-5xl mx-auto w-full px-8 md:px-16">
+          <div class="flex flex-col justify-center">
+            <span class="font-mono text-xs text-signal tracking-[0.3em] uppercase mb-5">03</span>
+            <h3 class="font-sans font-bold text-5xl text-ink leading-tight mb-6">Launch &amp; Optimise</h3>
+            <p class="font-sans text-base text-ink/60 leading-relaxed max-w-md">Deploy with confidence. We monitor performance, iterate on conversion data, and keep refining until your metrics move. Where most agencies stop, we keep going.</p>
+          </div>
+          <div class="flex items-center justify-center lg:justify-end">
+            <div class="border border-ink/10 rounded-2xl p-6 w-full max-w-xs bg-offwhite">
+              <div class="font-mono text-[10px] text-signal tracking-widest mb-4 uppercase">Post-Launch Monitor</div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="pulse-dot w-2 h-2 rounded-full bg-green-500 shrink-0"></span>
+                  <span class="font-mono text-xs text-ink">System Operational</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span class="pulse-dot w-2 h-2 rounded-full bg-green-500 shrink-0" style="animation-delay:0.4s"></span>
+                  <span class="font-mono text-xs text-ink">Analytics Active</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-ink/20 shrink-0"></span>
+                  <span class="font-mono text-xs text-ink/40">A/B Tests Queued</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end #protocol-stack -->
+
+    <!-- Mobile: simple vertical stack -->
+    <div class="md:hidden px-6 pb-16 space-y-5 mt-8">
+      <div class="rounded-[2rem] bg-paper p-8 min-h-[80vh] flex flex-col justify-center border border-ink/8">
+        <span class="font-mono text-xs text-signal tracking-[0.3em] uppercase mb-5">01</span>
+        <h3 class="font-sans font-bold text-3xl text-ink leading-tight mb-4">Discovery &amp; Strategy</h3>
+        <p class="font-sans text-sm text-ink/60 leading-relaxed">We map your digital objectives, audience, and competitive landscape before a single line of code is written. No guesswork — every decision is data-backed.</p>
+      </div>
+      <div class="rounded-[2rem] bg-ink p-8 min-h-[80vh] flex flex-col justify-center">
+        <span class="font-mono text-xs text-paper/35 tracking-[0.3em] uppercase mb-5">02</span>
+        <h3 class="font-sans font-bold text-3xl text-paper leading-tight mb-4">Design &amp; Engineering</h3>
+        <p class="font-sans text-sm text-paper/55 leading-relaxed">Precision-crafted interfaces built to Canadian standards of performance, accessibility, and meticulous craft. Pixel-perfect from wireframe to production.</p>
+      </div>
+      <div class="rounded-[2rem] bg-paper p-8 min-h-[80vh] flex flex-col justify-center border border-ink/8">
+        <span class="font-mono text-xs text-signal tracking-[0.3em] uppercase mb-5">03</span>
+        <h3 class="font-sans font-bold text-3xl text-ink leading-tight mb-4">Launch &amp; Optimise</h3>
+        <p class="font-sans text-sm text-ink/60 leading-relaxed">Deploy with confidence. We monitor performance, iterate on conversion data, and keep refining until your metrics move.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== F. PRICING ===================== -->
+  <section id="pricing" class="py-24 md:py-36 px-6 md:px-16 bg-offwhite">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-14">
+        <span class="font-mono text-xs tracking-[0.3em] text-signal uppercase">Investment</span>
+        <h2 class="font-sans font-bold text-4xl md:text-6xl text-ink mt-3 tracking-tight leading-none">The right plan<br>for your scale.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+
+        <!-- Essential -->
+        <div class="pricing-card rounded-[2rem] border border-ink/10 bg-paper p-8 flex flex-col">
+          <div class="mb-7">
+            <span class="font-mono text-[10px] text-ink/40 tracking-widest uppercase">Essential</span>
+            <div class="font-sans font-bold text-4xl text-ink mt-2 tracking-tight">$2,500</div>
+            <div class="font-mono text-xs text-ink/40 mt-1">one-time</div>
+          </div>
+          <ul class="space-y-3.5 flex-1 mb-8">
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Up to 5 custom-designed pages</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Mobile-first responsive build</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>SEO foundation &amp; metadata</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Contact form integration</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>30-day post-launch support</li>
+          </ul>
+          <a href="#" class="cta-btn w-full py-3.5 rounded-full border border-ink text-center font-sans font-bold text-sm tracking-wide text-ink relative overflow-hidden block">
+            <span class="relative z-10">Book a Consultation</span>
+            <span class="btn-overlay bg-ink/5"></span>
+          </a>
+        </div>
+
+        <!-- Performance (featured) -->
+        <div class="pricing-card pricing-featured rounded-[2rem] bg-ink p-8 flex flex-col md:scale-[1.04] ring-2 ring-signal">
+          <div class="mb-7">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-[10px] text-signal tracking-widest uppercase">Performance</span>
+              <span class="font-mono text-[10px] text-paper/40 bg-paper/10 px-3 py-1 rounded-full">Most Popular</span>
+            </div>
+            <div class="font-sans font-bold text-4xl text-paper mt-2 tracking-tight">$6,500</div>
+            <div class="font-mono text-xs text-paper/40 mt-1">one-time</div>
+          </div>
+          <ul class="space-y-3.5 flex-1 mb-8">
+            <li class="flex items-start gap-2.5 font-sans text-sm text-paper/70"><span class="text-signal mt-0.5 shrink-0">→</span>Up to 15 custom-designed pages</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-paper/70"><span class="text-signal mt-0.5 shrink-0">→</span>Full brand &amp; design system</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-paper/70"><span class="text-signal mt-0.5 shrink-0">→</span>Advanced SEO &amp; performance tuning</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-paper/70"><span class="text-signal mt-0.5 shrink-0">→</span>Custom micro-interactions</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-paper/70"><span class="text-signal mt-0.5 shrink-0">→</span>90-day support retainer</li>
+          </ul>
+          <a href="#" class="cta-btn w-full py-3.5 rounded-full bg-signal text-center font-sans font-bold text-sm tracking-wide text-white relative overflow-hidden block">
+            <span class="relative z-10">Book a Consultation</span>
+            <span class="btn-overlay"></span>
+          </a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card rounded-[2rem] border border-ink/10 bg-paper p-8 flex flex-col">
+          <div class="mb-7">
+            <span class="font-mono text-[10px] text-ink/40 tracking-widest uppercase">Enterprise</span>
+            <div class="font-sans font-bold text-4xl text-ink mt-2 tracking-tight">Custom</div>
+            <div class="font-mono text-xs text-ink/40 mt-1">tailored scope</div>
+          </div>
+          <ul class="space-y-3.5 flex-1 mb-8">
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Unlimited pages &amp; components</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Custom CMS integration</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Dedicated project manager</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Ongoing optimization retainer</li>
+            <li class="flex items-start gap-2.5 font-sans text-sm text-ink/70"><span class="text-signal mt-0.5 shrink-0">→</span>Priority SLA &amp; direct access</li>
+          </ul>
+          <a href="#" class="cta-btn w-full py-3.5 rounded-full border border-ink text-center font-sans font-bold text-sm tracking-wide text-ink relative overflow-hidden block">
+            <span class="relative z-10">Book a Consultation</span>
+            <span class="btn-overlay bg-ink/5"></span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== G. FOOTER ===================== -->
+  <footer class="bg-ink rounded-t-[3.5rem] pt-16 pb-10 px-6 md:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
+
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="font-sans font-bold text-4xl text-paper tracking-tighter mb-3">CLIO</div>
+          <p class="font-sans text-sm text-paper/45 max-w-xs leading-relaxed">Canada's most precise web studio.</p>
+          <div class="flex items-center gap-2 mt-7">
+            <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot shrink-0"></span>
+            <span class="font-mono text-[10px] text-paper/35 tracking-widest uppercase">System Operational</span>
+          </div>
+        </div>
+
+        <!-- Studio nav -->
+        <div>
+          <div class="font-mono text-[10px] text-paper/25 tracking-widest uppercase mb-5">Studio</div>
+          <ul class="space-y-3">
+            <li><a href="#features"   class="footer-link font-sans text-sm text-paper/55 transition-colors hover:text-paper">Work</a></li>
+            <li><a href="#philosophy" class="footer-link font-sans text-sm text-paper/55 transition-colors hover:text-paper">Approach</a></li>
+            <li><a href="#protocol"   class="footer-link font-sans text-sm text-paper/55 transition-colors hover:text-paper">Process</a></li>
+            <li><a href="#pricing"    class="footer-link font-sans text-sm text-paper/55 transition-colors hover:text-paper">Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <div class="font-mono text-[10px] text-paper/25 tracking-widest uppercase mb-5">Legal</div>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link font-sans text-sm text-paper/55 transition-colors hover:text-paper">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link font-sans text-sm text-paper/55 transition-colors hover:text-paper">Terms of Service</a></li>
+            <li><a href="#" class="footer-link font-sans text-sm text-paper/55 transition-colors hover:text-paper">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-paper/8 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <span class="font-mono text-[10px] text-paper/25 tracking-wide">© 2025 Clio Websites Inc. All rights reserved.</span>
+        <span class="font-mono text-[10px] text-paper/25 tracking-wide">Toronto, Ontario, Canada</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
